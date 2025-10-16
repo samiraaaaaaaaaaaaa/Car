@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сравнение автомобилей Rolls-Royce</title>
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f0ff 0%, #f8e1f4 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Шапка сайта */
+        header {
+            background: linear-gradient(to right, #8a2be2, #d63384);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-bottom: 5px solid #ff69b4;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Навигация */
+        nav {
+            background-color: #9c4dcc;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav li {
+            margin: 0 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: #ff69b4;
+            transform: translateY(-3px);
+        }
+        
+        /* Основной контент */
+        .main-content {
+            padding: 40px 0;
+        }
+        
+        .car-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid #e9c8f5;
+        }
+        
+        .car-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .car-section h2 {
+            color: #8a2be2;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff69b4;
+            font-size: 2rem;
+        }
+        
+        .car-content {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .car-image {
+            flex: 1;
+        }
+        
+        .car-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .car-details {
+            flex: 2;
+        }
+        
+        .car-details h3 {
+            margin: 15px 0 10px;
+            color: #9c4dcc;
+        }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .spec-item {
+            background: #f9f0ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #d63384;
+            transition: all 0.3s ease;
+        }
+        
+        .spec-item:hover {
+            background: #f3e5f5;
+            transform: translateX(5px);
+        }
+        
+        .spec-item strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #8a2be2;
+        }
+        
+        .features {
+            background: linear-gradient(135deg, #ba68c8 0%, #f06292 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .features h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        /* Таблица сравнения */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 40px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-table caption {
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 20px;
+            background: linear-gradient(to right, #8a2be2, #d63384);
+            color: white;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #f0e6f5;
+        }
+        
+        .comparison-table th {
+            background: #9c4dcc;
+            color: white;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f9f0ff;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f3e5f5;
+        }
+        
+        .price {
+            color: #d63384;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        /* Подвал */
+        footer {
+            background: linear-gradient(to right, #8a2be2, #d63384);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .car-content {
+                flex-direction: column;
+            }
+            
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Сравнение автомобилей Rolls-Royce</h1>
+            <p>Эксклюзивный анализ роскошных моделей британского автопроизводителя</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#ghost">Ghost</a></li>
+                <li><a href="#cullinan">Cullinan</a></li>
+                <li><a href="#phantom">Phantom</a></li>
+                <li><a href="#comparison">Сравнительная таблица</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="main-content container">
+        <section id="ghost" class="car-section">
+            <h2>Rolls-Royce Ghost</h2>
+            <div class="car-content">
+                <div class="car-image">
+                    <img src="https://a.d-cd.net/46a7dfas-960.jpg" alt="Rolls-Royce Ghost">
+                </div>
+                <div class="car-details">
+                    <p>Элегантный седан класса люкс, сочетающий современные технологии и традиционное британское качество. Ghost был разработан как более доступная альтернатива флагманскому Phantom.</p>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <strong>Двигатель</strong>
+                            Бензиновый V12, 571 л.с.
+                        </div>
+                        <div class="spec-item">
+                            <strong>Разгон 0-100 км/ч</strong>
+                            4.8 секунды
+                        </div>
+                        <div class="spec-item">
+                            <strong>Макс. скорость</strong>
+                            250 км/ч
+                        </div>
+                        <div class="spec-item">
+                            <strong>Цена</strong>
+                            <span class="price">от $311,900</span>
+                        </div>
+                    </div>
+                    
+                    <div class="features">
+                        <h3>Ключевые особенности</h3>
+                        <p>Адаптивная подвеска, система помощи при парковке, ночное видение, кожаные сиденья ручной работы, акустическая система высшего класса.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="cullinan" class="car-section">
+            <h2>Rolls-Royce Cullinan</h2>
+            <div class="car-content">
+                <div class="car-image">
+                    <img src="https://avatars.mds.yandex.net/get-autoru-vos/2023783/9c73c0e8d8063518beaf37d02537c08b/832x624" alt="Rolls-Royce Cullinan">
+                </div>
+                <div class="car-details">
+                    <p>Первый внедорожник в истории бренда, сочетающий непревзойденную роскошь и впечатляющую проходимость. Назван в честь крупнейшего алмаза в мире.</p>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <strong>Двигатель</strong>
+                            Бензиновый V12, 571 л.с.
+                        </div>
+                        <div class="spec-item">
+                            <strong>Разгон 0-100 км/ч</strong>
+                            5.2 секунды
+                        </div>
+                        <div class="spec-item">
+                            <strong>Макс. скорость</strong>
+                            250 км/ч
+                        </div>
+                        <div class="spec-item">
+                            <strong>Цена</strong>
+                            <span class="price">от $325,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="features">
+                        <h3>Ключевые особенности</h3>
+                        <p>Полный привод, система адаптивного круиз-контроля, панорамная крыша, отделка деревом и кожей премиум-класса, модульная платформа для любых условий.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="phantom" class="car-section">
+            <h2>Rolls-Royce Phantom</h2>
+            <div class="car-content">
+                <div class="car-image">
+                    <img src="https://i.ytimg.com/vi/mePz_BFj2lY/maxresdefault.jpg" alt="Rolls-Royce Phantom">
+                </div>
+                <div class="car-details">
+                    <p>Флагманский автомобиль бренда, символ статуса и непревзойденной роскоши. Phantom олицетворяет вершину автомобилестроения и ручной работы.</p>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <strong>Двигатель</strong>
+                            Бензиновый V12, 571 л.с.
+                        </div>
+                        <div class="spec-item">
+                            <strong>Разгон 0-100 км/ч</strong>
+                            5.4 секунды
+                        </div>
+                        <div class="spec-item">
+                            <strong>Макс. скорость</strong>
+                            250 км/ч
+                        </div>
+                        <div class="spec-item">
+                            <strong>Цена</strong>
+                            <span class="price">от $455,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="features">
+                        <h3>Ключевые особенности</h3>
+                        <p>Активная подвеска, знаменитый "звездный потолок", индивидуальная отделка по желанию заказчика, самые передовые технологии комфорта и роскоши.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="comparison" class="car-section">
+            <h2>Сравнительная таблица</h2>
+            <table class="comparison-table">
+                <caption>Характеристики моделей Rolls-Royce</caption>
+                <thead>
+                    <tr>
+                        <th>Характеристика</th>
+                        <th>Ghost</th>
+                        <th>Cullinan</th>
+                        <th>Phantom</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Двигатель</td>
+                        <td>Бензиновый V12</td>
+                        <td>Бензиновый V12</td>
+                        <td>Бензиновый V12</td>
+                    </tr>
+                    <tr>
+                        <td>Мощность (л.с.)</td>
+                        <td>571</td>
+                        <td>571</td>
+                        <td>571</td>
+                    </tr>
+                    <tr>
+                        <td>Разгон 0-100 км/ч</td>
+                        <td>4.8 сек</td>
+                        <td>5.2 сек</td>
+                        <td>5.4 сек</td>
+                    </tr>
+                    <tr>
+                        <td>Расход топлива</td>
+                        <td>15.0 л/100км</td>
+                        <td>15.2 л/100км</td>
+                        <td>14.8 л/100км</td>
+                    </tr>
+                    <tr>
+                        <td>Коробка передач</td>
+                        <td>Автоматическая (8)</td>
+                        <td>Автоматическая (8)</td>
+                        <td>Автоматическая (8)</td>
+                    </tr>
+                    <tr>
+                        <td>Длина (мм)</td>
+                        <td>5546</td>
+                        <td>5341</td>
+                        <td>5762</td>
+                    </tr>
+                    <tr>
+                        <td>Объем багажника (л)</td>
+                        <td>490</td>
+                        <td>600</td>
+                        <td>548</td>
+                    </tr>
+                    <tr>
+                        <td>Цена (USD)</td>
+                        <td class="price">311,900</td>
+                        <td class="price">325,000</td>
+                        <td class="price">455,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Сравнение автомобилей Rolls-Royce. Все права защищены.</p>
+            <p>Информация представлена в ознакомительных целях.</p>
+        </div>
+    </footer>
+</body>
+</html>
